@@ -1,3 +1,5 @@
+# Nota 04/12/2026 — [H-5 R-9](../docs/H5_R9_CANONE_2026-12-04.md): adattatore comune n4/n5; passo 200 e base 990 × 310 candidati. Le quote globali H-7 qui sotto sono storiche.
+
 # n4 — Modulo pioniere · H-7 R-8.1 / P0.1
 26 novembre 2026 · Progetto parametrico, **NO-GO fabbricazione definitiva / accensione in Torre**.
 

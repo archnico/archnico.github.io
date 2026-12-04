@@ -1,3 +1,5 @@
+# Nota 04/12/2026 — [H-5 R-9](../../docs/H5_R9_CANONE_2026-12-04.md): P0.3 comune ai gemelli, banco e carrier invariati; quote globali H-7 storiche.
+
 # n4 · P0.3 — Service Dock e giunti del carrier C120
 26 novembre 2026 · H-7 R-8.1 · **Revisione virtuale: NO-GO fabbricazione, sollevamento reale e accensione in Torre**.
 

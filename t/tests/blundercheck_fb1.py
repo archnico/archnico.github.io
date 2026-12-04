@@ -65,6 +65,7 @@ def recorded_boxes(scene='tower', focus=0, standpads=False):
             HTML.read_text()
             .replace('href="assets/viewer.css"', f'href="{(T / "assets/viewer.css").as_uri()}"')
             .replace(f'src="assets/{JS.name}"', f'src="{audit_js.as_uri()}"')
+            .replace(f'src="assets/{JS.name}?', f'src="{audit_js.as_uri()}?')
             .replace('</body>',
                      f'<pre id="audit-out"></pre><script>window.addEventListener("load",()=>{{'
                      'document.getElementById("audit-out").textContent='

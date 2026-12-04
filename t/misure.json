@@ -1,7 +1,7 @@
 {
-  "updated": "2026-11-24",
+  "updated": "2026-12-04",
   "units": "mm",
-  "model": "H-7 R-8.1 Straight Wide C120 Universal + H-4 separate DAS (canonical direction; design study, not executable)",
+  "model": "H-5 R-9 C120 Twin",
   "furniture": {
     "measured": {
       "width": 1370,
@@ -79,9 +79,9 @@
     }
   },
   "tower": {
-    "module_count": 7,
+    "module_count": 5,
     "chassis_dimensions_mm": [
-      1325,
+      990,
       310,
       null
     ],
@@ -90,15 +90,15 @@
       "same_chassis_floor_standalone",
       "historical_R2_R3_archived"
     ],
-    "configuration": "R-8.1 C120: seven straight modular carriers, 0 degrees; independent PSU support preferred",
+    "configuration": "H-5 R-9: 5 straight C120 docks; n4/n5 identical Fujitsu OEM, n3/n2/n1 existing nodes",
     "module_envelope_study_mm": [
       120,
       284,
       280
     ],
     "angle_degrees_study": 0,
-    "module_pitch_mm": 190,
-    "module_local_ssd_count_study": 7,
+    "module_pitch_mm": 200,
+    "module_local_ssd_count_study": 5,
     "internal_hdd_count": 0,
     "birch_plywood_base": false,
     "support_height_study_mm": 107,
@@ -106,7 +106,7 @@
     "supports_attach_to_hauga": false,
     "loaded_mass_kg": null,
     "mechanically_validated": false,
-    "render_status": "current C120 conceptual render, not manufacturing CAD",
+    "render_status": "H-5 conceptual render; five slots, not manufacturing CAD",
     "long_life_r7": {
       "status": "historical geometric study; modularity requirements retained",
       "date": "2026-11-24",
@@ -146,12 +146,12 @@
       "source": "docs/H7_R7_LONG_LIFE_2026-11-24.md"
     },
     "base_mm": [
-      1325,
+      990,
       310
     ],
     "guide_envelope_width_mm": 138,
-    "guide_gap_mm": 52,
-    "carrier_gap_mm": 70,
+    "guide_gap_mm": 62,
+    "carrier_gap_mm": 80,
     "target_loaded_mass_kg": 17,
     "manufacturer_max_top_load_kg": 20,
     "manufacturing_approved": false
@@ -340,7 +340,7 @@
     "source": "docs/H7_R8_STRAIGHT_WIDE_2026-11-24.md"
   },
   "universal_r81": {
-    "status": "canonical_design_direction_candidate_dimensions_not_executable",
+    "status": "historical_superseded_by_h5",
     "carrier_envelope_mm": [
       120,
       284,
@@ -356,7 +356,7 @@
     "guide_gap_mm": 52,
     "psu_preference": "independent ventilated support, location unverified",
     "n1_cable_pocket_candidate_mm": 65,
-    "render": "index.html",
+    "render": "r81.html",
     "source": "docs/H7_R81_UNIVERSAL_2026-11-24.md",
     "manufacturing_approved": false,
     "render_status": "C120 concept; PCB/PSU/cables not surveyed",
@@ -407,9 +407,9 @@
     "render_status": "historical FB-1; not current"
   },
   "current_decision": {
-    "date": "2026-11-24",
-    "revision": "R-8.1 C120 Universal",
-    "source": "docs/H7_R81_CANONE_2026-11-24.md",
+    "date": "2026-12-04",
+    "revision": "H-5 R-9 C120 Twin",
+    "source": "docs/H5_R9_CANONE_2026-12-04.md",
     "render": "index.html",
     "geometry_frozen_for_manufacture": false,
     "nominal_inner_top_mm": [
@@ -419,7 +419,7 @@
     "target_mass_kg": 17,
     "hard_top_limit_kg": 20,
     "measured_loaded_mass_kg": null,
-    "phase1": "one n1 prototype + inert mATX template; no seven-unit batch",
+    "phase1": "one n4 OEM prototype; n5 only after survey and successful n4; n3, n2, n1 sequenced",
     "gates": {
       "survey": false,
       "cold_fit": false,
@@ -654,5 +654,137 @@
     "source": "docs/H7_C120_P06_NETRAIL_2026-11-24.md",
     "calculator": "netrail.html",
     "survey": "netrail-survey.csv"
+  },
+  "historical_r81_tower_2026_11_24": {
+    "module_count": 7,
+    "chassis_dimensions_mm": [
+      1325,
+      310,
+      null
+    ],
+    "use_modes": [
+      "six_removable_supports_on_hauga_within_20kg_total",
+      "same_chassis_floor_standalone",
+      "historical_R2_R3_archived"
+    ],
+    "configuration": "R-8.1 C120: seven straight modular carriers, 0 degrees; independent PSU support preferred",
+    "module_envelope_study_mm": [
+      120,
+      284,
+      280
+    ],
+    "angle_degrees_study": 0,
+    "module_pitch_mm": 190,
+    "module_local_ssd_count_study": 7,
+    "internal_hdd_count": 0,
+    "birch_plywood_base": false,
+    "support_height_study_mm": 107,
+    "support_count_study": 6,
+    "supports_attach_to_hauga": false,
+    "loaded_mass_kg": null,
+    "mechanically_validated": false,
+    "render_status": "current C120 conceptual render, not manufacturing CAD",
+    "long_life_r7": {
+      "status": "historical geometric study; modularity requirements retained",
+      "date": "2026-11-24",
+      "carrier_envelope_candidate_mm": [
+        92,
+        284,
+        280
+      ],
+      "axis_order": [
+        "thickness",
+        "depth",
+        "height"
+      ],
+      "pcb_targets_mm": {
+        "mini_itx": [
+          170,
+          170
+        ],
+        "micro_atx_max": [
+          244,
+          244
+        ]
+      },
+      "angle_deg_study": 42,
+      "pitch_mm_study": 164,
+      "base_mm_study": [
+        1310,
+        305
+      ],
+      "psu_location_verified": false,
+      "cold_swap_only": true,
+      "phase1_inert_template_mm": [
+        244,
+        244
+      ],
+      "manufacturing_approved": false,
+      "source": "docs/H7_R7_LONG_LIFE_2026-11-24.md"
+    },
+    "base_mm": [
+      1325,
+      310
+    ],
+    "guide_envelope_width_mm": 138,
+    "guide_gap_mm": 52,
+    "carrier_gap_mm": 70,
+    "target_loaded_mass_kg": 17,
+    "manufacturer_max_top_load_kg": 20,
+    "manufacturing_approved": false
+  },
+  "h5_r9": {
+    "status": "canonical_design_direction_candidate_dimensions_not_executable",
+    "node_order": [
+      "n4",
+      "n5",
+      "n3",
+      "n2",
+      "n1"
+    ],
+    "base_mm": [
+      990,
+      310
+    ],
+    "pitch_mm": 200,
+    "angle_deg": 0,
+    "carrier_envelope_mm": [
+      120,
+      284,
+      280
+    ],
+    "guide_envelope_mm": 138,
+    "guide_gap_mm": 62,
+    "carrier_gap_mm": 80,
+    "center_x_first_mm": 95,
+    "center_y_mm": 155,
+    "guide_footprint_margin_mm": [
+      26,
+      13
+    ],
+    "base_to_nominal_furniture_margin_mm": [
+      177.5,
+      10
+    ],
+    "fujitsu_dummy_mm": [
+      65,
+      195,
+      190
+    ],
+    "fujitsu_vent_clearance_mm": 200,
+    "fujitsu_adapter": "shared U-Fujitsu P0.3; verify both before duplication",
+    "fujitsu_status": {
+      "n4": "reported functional; exact model pending",
+      "n5": "reported identical; function unverified"
+    },
+    "thermal_compact_approved": false,
+    "wide_fallback_mm": [
+      1325,
+      310
+    ],
+    "wide_fallback_pitch_mm": 270,
+    "manufacturing_approved": false,
+    "render": "index.html",
+    "source": "docs/H5_R9_CANONE_2026-12-04.md"
   }
 }
