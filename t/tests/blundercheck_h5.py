@@ -3,7 +3,7 @@
 from pathlib import Path
 import blundercheck_fb1 as old
 T=Path(__file__).resolve().parents[1]
-old.JS=T/'assets/h5-viewer.js'; old.HTML=T/'index.html'
+old.JS=T/'assets/h5-viewer.js'; old.HTML=T/'r9.html'
 for scene,focus,wings in [('tower',0,False),('rear',0,False),('thermal',0,False),('standalone',0,False),('standalone',0,True)]+[('module',i,False) for i in range(5)]:
  boxes=old.recorded_boxes(scene,focus,wings)
  movable=[x for x in boxes if x['bay'] is not None and x['group'] not in ('FBGUIDE','FBCRADLE')]

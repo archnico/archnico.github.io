@@ -1,0 +1,790 @@
+{
+  "updated": "2026-12-04",
+  "units": "mm",
+  "model": "H-5 R-9 C120 Twin",
+  "furniture": {
+    "measured": {
+      "width": 1370,
+      "depth": 355,
+      "body_height": 450,
+      "lip_height": 90,
+      "lip_thickness": 10
+    },
+    "identified": {
+      "manufacturer": "IKEA",
+      "model": "HAUGA",
+      "article": "004.150.47",
+      "confirmed": true,
+      "catalog_dimensions": {
+        "larghezza": 1380,
+        "profondita": 360,
+        "altezza": 540
+      },
+      "manufacturer_max_top_load_kg": 20,
+      "open_compartments": 2,
+      "drawers": 2,
+      "knobs": 4,
+      "nominal_inner_top_mm": [
+        1345,
+        330
+      ],
+      "nominal_open_compartment_mm": [
+        660,
+        175
+      ],
+      "wall_anchor_required": true,
+      "official_product_url": "https://www.ikea.com/ae/en/p/hauga-tv-bench-white-00415047/"
+    }
+  },
+  "desk": {
+    "width": 1000,
+    "depth": 550,
+    "height": 800,
+    "keyboard": true,
+    "mouse": true,
+    "open_laptop_on_stand": true,
+    "phone_on_stand": true,
+    "left_usb_c_ports_study": 6,
+    "connected_ports_study": [
+      "phone",
+      "workstation_pc"
+    ],
+    "usb_c_functions_unverified": true
+  },
+  "room": {
+    "approx_width": 5000,
+    "approx_depth": 5000,
+    "ceiling_height": 3000,
+    "layout_2026_11_25": {
+      "status": "user-requested wall swap; coordinates illustrative, not measured",
+      "window_wall": "x=0",
+      "window_y_mm": [
+        2400,
+        4500
+      ],
+      "hauga_wall": "y=0",
+      "hauga_origin_mm": [
+        1970,
+        225
+      ],
+      "rack_origin_mm": [
+        225,
+        1450
+      ],
+      "drawer_origin_mm": [
+        225,
+        1990
+      ],
+      "usb_route": "wall-side schematic; length and active extension to validate"
+    }
+  },
+  "tower": {
+    "module_count": 5,
+    "chassis_dimensions_mm": [
+      990,
+      310,
+      null
+    ],
+    "use_modes": [
+      "six_removable_supports_on_hauga_within_20kg_total",
+      "same_chassis_floor_standalone",
+      "historical_R2_R3_archived"
+    ],
+    "configuration": "H-5 R-9: 5 straight C120 docks; n4/n5 identical Fujitsu OEM, n3/n2/n1 existing nodes",
+    "module_envelope_study_mm": [
+      120,
+      284,
+      280
+    ],
+    "angle_degrees_study": 0,
+    "module_pitch_mm": 200,
+    "module_local_ssd_count_study": 5,
+    "internal_hdd_count": 0,
+    "birch_plywood_base": false,
+    "support_height_study_mm": 107,
+    "support_count_study": 6,
+    "supports_attach_to_hauga": false,
+    "loaded_mass_kg": null,
+    "mechanically_validated": false,
+    "render_status": "H-5 conceptual render; five slots, not manufacturing CAD",
+    "long_life_r7": {
+      "status": "historical geometric study; modularity requirements retained",
+      "date": "2026-11-24",
+      "carrier_envelope_candidate_mm": [
+        92,
+        284,
+        280
+      ],
+      "axis_order": [
+        "thickness",
+        "depth",
+        "height"
+      ],
+      "pcb_targets_mm": {
+        "mini_itx": [
+          170,
+          170
+        ],
+        "micro_atx_max": [
+          244,
+          244
+        ]
+      },
+      "angle_deg_study": 42,
+      "pitch_mm_study": 164,
+      "base_mm_study": [
+        1310,
+        305
+      ],
+      "psu_location_verified": false,
+      "cold_swap_only": true,
+      "phase1_inert_template_mm": [
+        244,
+        244
+      ],
+      "manufacturing_approved": false,
+      "source": "docs/H7_R7_LONG_LIFE_2026-11-24.md"
+    },
+    "base_mm": [
+      990,
+      310
+    ],
+    "guide_envelope_width_mm": 138,
+    "guide_gap_mm": 62,
+    "carrier_gap_mm": 80,
+    "target_loaded_mass_kg": 17,
+    "manufacturer_max_top_load_kg": 20,
+    "manufacturing_approved": false
+  },
+  "r2": {
+    "portal_external_width": 1470,
+    "portal_floor_footprint_depth_study_mm": 490,
+    "portal_floor_footprint_width_study_mm": 1480,
+    "top_platform_dimensions_mm": [
+      1130,
+      450,
+      18
+    ],
+    "platform_height_mm": 618,
+    "tower_top_mm": 952,
+    "overhang_only_front_mm": 95,
+    "portal_clearance_above_lip_mm": 20,
+    "total_on_furniture_kg_design": 0,
+    "actual_loaded_mass_kg": null,
+    "structurally_validated": false,
+    "status": "historical alternative, not canonical render"
+  },
+  "r3": {
+    "mass_estimate_kg": 17.8,
+    "mass_real_measured_kg": null,
+    "target_mass_kg": 17,
+    "manufacturer_max_top_load_kg": 20,
+    "estimated_components_kg": {
+      "schede_cpu_ram_dissipatori_7": 6.2,
+      "profilati_2020": 3,
+      "base_reticolare_alleggerita": 1.8,
+      "7_cartucce_petg_e_guide": 1,
+      "6_ventole": 1.38,
+      "hdd_1x35_2x25": 0.6,
+      "ssd": 0.12,
+      "alimentatore_atx_1": 1.3,
+      "cavi_dati_e_alimentazione": 0.8,
+      "viti_piedini_antivibrazione": 0.7,
+      "rialzi_rimovibili_hauga": 0.9
+    },
+    "front_overhang_mm": 95,
+    "support_count": 6,
+    "support_height_mm": 105,
+    "ups_on_hauga": false,
+    "structurally_validated": false,
+    "mass_estimate_is_historical_with_3_internal_hdd": true,
+    "new_h7_no_hdd_mass_estimate_kg": null,
+    "status": "historical, contains HDD and birch elements, not canonical FB-1 mass"
+  },
+  "storage_architecture_2026_11_23": {
+    "status": "canonical four-bay SATA DAS, powered four-port USB 3.x hub; purchase of DAS can wait until SATA disks are needed",
+    "compute": "H-7: 7 independent nodes, one local SSD each, no mechanical HDD banks or birch plywood plate",
+    "das": "H-4: commercial four-SATA-bay independent SINGLE/JBOD, ventilated externally powered, USB 5Gbps sufficient for n2",
+    "bay_count": 4,
+    "initial_installed_drive_plan": [],
+    "free_bays_initial_plan": 4,
+    "hub": "First phase: 4-port USB 3.x hub with independent power supply; upstream to n2 via separate USB link; no 8-port hub initial purchase",
+    "host": "n2 inside H-7",
+    "connections": [
+      "separate DAS-to-n2 USB data cable",
+      "separate 4-port USB hub-to-n2 USB data cable"
+    ],
+    "shared_to_other_nodes": "NFS/Samba on LAN; never simultaneous USB connection to two hosts",
+    "placement": "DAS 4-bay future and USB hub 4-port on separate drawer cabinet, no weight on IKEA HAUGA",
+    "source": "docs/H7_FB1_DAS_H4_CANONE_2026-11-23.md",
+    "render_status": "DAS 4 empty SATA bays + separately illustrated two external USB drives 8TB and 4TB; no migration performed",
+    "hub_initial_ports": 4,
+    "hub_second_unit": "Optional second independently powered 4-port USB 3.x hub, deferred until four ports no longer suffice; preferably separate host connection",
+    "initial_SATA_populated": 0,
+    "usb_disks_existing": [
+      {
+        "size_tb": 8,
+        "interface": "external USB Seagate Expansion",
+        "current_host": "n3",
+        "migration_status": "not started",
+        "initial_location": "original USB enclosure, can join powered hub after planned transfer and backup"
+      },
+      {
+        "size_tb": 4,
+        "interface": "external native USB WD40NDZW",
+        "current_host": "n2",
+        "migration_status": "not started",
+        "initial_location": "original USB enclosure, not SATA compatible"
+      }
+    ],
+    "candidate_models": [
+      "ICY BOX IB-3640SU3: 4 x 3.5-inch SATA, 5Gbps USB SINGLE",
+      "TerraMaster D4-320: 4 x 2.5/3.5 SATA, 10Gbps USB SINGLE (limited by n2)"
+    ]
+  },
+  "audio_router_placement": {
+    "all_speakers_and_subwoofer": "multi_level_cabinet",
+    "router": "multi_level_cabinet",
+    "storage_das": "separate_drawer_cabinet"
+  },
+  "round6_2026_11_23": {
+    "focus": "refine technical details, semantic picking, xray visibility, model tests, engineering metadata",
+    "geometry_changed": false,
+    "new_solids": 0,
+    "tests_added": [
+      "t/tests/test_round6_model.py"
+    ],
+    "ux": [
+      "part search filter",
+      "xray keyboard shortcut X",
+      "engineering metadata in inspector",
+      "reduced motion"
+    ],
+    "status": "concept, non esecutivo"
+  },
+  "standalone_floor_variant_2026_11_23": {
+    "status": "historical FB-1 concept; current C120 floor variant not structurally validated",
+    "relation": "same H-7 FB-1 seven modules as cabinet, lowered in view to meet separate floor support; six HAUGA risers omitted",
+    "frame_type": "open metal skids / crossbars, no birch or plywood plate",
+    "skids": 2,
+    "crossbars": 3,
+    "floor_contact_pads": 6,
+    "optional_stabilizing_wings": 4,
+    "approx_floor_base_depth_mm": 418,
+    "approx_floor_depth_with_wings_mm": 616,
+    "body_length_mm_study": 1310,
+    "warnings": [
+      "baricenter and floor friction not measured",
+      "anti-tip force and independent restraint unverified",
+      "joint rigidity and service access not certified",
+      "the 42 degree module size is illustrative, not manufacturing CAD"
+    ],
+    "preview_url": "https://archnico.github.io/t/#autonoma"
+  },
+  "round7_2026_11_23": {
+    "focus": "full second-order review: all scenes, historical regression, boundary and rotation cases, blockers prominent in UI and docs",
+    "geometry_changed": false,
+    "new_solids": 0,
+    "tests_added": [
+      "t/tests/test_round7_review.py"
+    ],
+    "ux": [
+      "prominent NO-GO blocker panel",
+      "B keyboard shortcut"
+    ],
+    "status": "concept, non esecutivo"
+  },
+  "round8_2026_11_23": {
+    "focus": "final engineering review and compact handoff for 06:00 integrator: files changed, tests run, unresolved risks, actionable to-measure list",
+    "geometry_changed": false,
+    "new_solids": 0,
+    "tests_added": [
+      "t/tests/test_round8_review.py"
+    ],
+    "ux": [
+      "compact handoff panel",
+      "clipboard summary",
+      "no geometry change"
+    ],
+    "status": "concept, non esecutivo, NO-GO stampa"
+  },
+  "straight_wide_r8": {
+    "status": "historical narrower 92/196 alternative, not current",
+    "base_mm": [
+      1325,
+      310
+    ],
+    "carrier_envelope_mm": [
+      92,
+      284,
+      280
+    ],
+    "angle_deg": 0,
+    "pitch_mm": 196,
+    "center_x_first_mm": 74.5,
+    "center_y_mm": 155,
+    "guide_envelope_width_mm": 110,
+    "guide_gap_mm": 86,
+    "support_stations_x_mm": [
+      100,
+      662.5,
+      1225
+    ],
+    "support_rows_y_mm": [
+      45,
+      265
+    ],
+    "render": "r8.html",
+    "historical_render": "fb1.html",
+    "manufacturing_approved": false,
+    "source": "docs/H7_R8_STRAIGHT_WIDE_2026-11-24.md"
+  },
+  "universal_r81": {
+    "status": "historical_superseded_by_h5",
+    "carrier_envelope_mm": [
+      120,
+      284,
+      280
+    ],
+    "pitch_mm": 190,
+    "angle_deg": 0,
+    "base_mm": [
+      1325,
+      310
+    ],
+    "guide_envelope_mm": 138,
+    "guide_gap_mm": 52,
+    "psu_preference": "independent ventilated support, location unverified",
+    "n1_cable_pocket_candidate_mm": 65,
+    "render": "r81.html",
+    "source": "docs/H7_R81_UNIVERSAL_2026-11-24.md",
+    "manufacturing_approved": false,
+    "render_status": "C120 concept; PCB/PSU/cables not surveyed",
+    "center_x_first_mm": 92.5,
+    "center_y_mm": 155,
+    "carrier_gap_mm": 70,
+    "guide_footprint_margin_mm": [
+      23.5,
+      13
+    ],
+    "base_to_nominal_furniture_margin_mm": [
+      10,
+      10
+    ],
+    "insertion_adapter_w92_each_side_mm": 14,
+    "phase1_nodes": [
+      "n1"
+    ]
+  },
+  "historical_fb1_tower_2026_11_23": {
+    "module_count": 7,
+    "chassis_dimensions_mm": [
+      1310,
+      318,
+      360
+    ],
+    "use_modes": [
+      "six_removable_supports_on_hauga_within_20kg_total",
+      "same_chassis_floor_standalone",
+      "historical_R2_R3_archived"
+    ],
+    "configuration": "FB-1: seven matching PC cartridges, 42 degrees in horizontal plan like angled parking",
+    "module_envelope_study_mm": [
+      92,
+      284,
+      214
+    ],
+    "angle_degrees_study": 42,
+    "module_pitch_mm": 164,
+    "module_local_ssd_count_study": 7,
+    "internal_hdd_count": 0,
+    "birch_plywood_base": false,
+    "support_height_study_mm": 109,
+    "support_count_study": 6,
+    "supports_attach_to_hauga": false,
+    "loaded_mass_kg": null,
+    "mechanically_validated": false,
+    "render_status": "historical FB-1; not current"
+  },
+  "current_decision": {
+    "date": "2026-12-04",
+    "revision": "H-5 R-9 C120 Twin",
+    "source": "docs/H5_R9_CANONE_2026-12-04.md",
+    "render": "index.html",
+    "geometry_frozen_for_manufacture": false,
+    "nominal_inner_top_mm": [
+      1345,
+      330
+    ],
+    "target_mass_kg": 17,
+    "hard_top_limit_kg": 20,
+    "measured_loaded_mass_kg": null,
+    "phase1": "one n4 OEM prototype; n5 only after survey and successful n4; n3, n2, n1 sequenced",
+    "gates": {
+      "survey": false,
+      "cold_fit": false,
+      "structure": false,
+      "thermal": false,
+      "electrical": false
+    }
+  },
+  "phase1_n1_p0": {
+    "date": "2026-11-24",
+    "status": "partial survey, cold-fit study only",
+    "board_nominal_mm": [
+      175,
+      226
+    ],
+    "carrier_depth_height_mm": [
+      284,
+      280
+    ],
+    "front_gross_mm": 44,
+    "rear_gross_mm": 65,
+    "bottom_gross_mm": 34,
+    "top_gross_mm": 20,
+    "board_local_v_mm": [
+      -98,
+      77
+    ],
+    "board_local_h_mm": [
+      34,
+      260
+    ],
+    "component_height_budget_assumptions_mm": {
+      "rail": 9,
+      "standoff": 10.5,
+      "pcb": 1.6,
+      "reserve": 5
+    },
+    "budget_eur_estimate": [
+      59,
+      166
+    ],
+    "measured_hardware": {
+      "board": "ASUS H81M-E",
+      "cpu": "i3-4130",
+      "ssd": "SPCC SATA 256 GB",
+      "hdd": "ST500DM002 500 GB",
+      "gpu": "integrated"
+    },
+    "physical_survey_complete": false,
+    "source": "docs/H7_C120_N1_PROTOTIPO_2026-11-24.md",
+    "template": "n1-dima.svg",
+    "manufacturing_approved": false
+  },
+  "phase1_n1_p01": {
+    "status": "candidate cut list, no manufacturing approval",
+    "date": "2026-11-24",
+    "bench_mm": [
+      380,
+      310
+    ],
+    "carrier_mm": [
+      120,
+      284,
+      280
+    ],
+    "lower_flange_mm": 15,
+    "pcb_bottom_mm": 34,
+    "nominal_vertical_clearance_mm": 19,
+    "guide_post_centers_u_mm": [
+      -66,
+      66
+    ],
+    "guide_post_centers_v_mm": [
+      -110,
+      110
+    ],
+    "guide_nominal_clearance_each_side_mm": 3,
+    "cut_segments": 16,
+    "partial_stock_lengths_mm": {
+      "2020": 2460,
+      "L15": 748,
+      "flat6x25": 400
+    },
+    "source": "docs/H7_C120_N1_P01_DISTINTA_2026-11-24.md",
+    "bom": "n1-p01-bom.csv",
+    "drawing": "n1-p01.svg",
+    "manufacturing_approved": false
+  },
+  "phase1_n1_p02": {
+    "status": "universal mount study; no physical approval",
+    "alternatives": [
+      "A0 OEM metal tray",
+      "A1 adjustable rear metal frame"
+    ],
+    "carrier_mm": [
+      120,
+      284,
+      280
+    ],
+    "A1_post_length_mm": 255,
+    "A1_top_crossmember_mm": 225,
+    "A1_rail_nominal_mm": [
+      20,
+      10,
+      255
+    ],
+    "A1_rail_qty_candidate": 3,
+    "A1_board_front_u_mm": -22.9,
+    "A1_component_gross_mm": {
+      "W120": 77.9,
+      "W92": 49.9
+    },
+    "positive_retainer_qty_candidate": 4,
+    "manufacturing_approved": false,
+    "source": "docs/H7_C120_N1_P02_MOUNT_2026-11-24.md",
+    "drawing": "n1-p02.svg",
+    "delta_bom": "n1-p02-delta.csv"
+  },
+  "phase1_n1_p03": {
+    "status": "service architecture candidate; physical routing unverified",
+    "dock_preferred": "A original IO, releasable fixed cable comb",
+    "dock_alternative": "B compatible data extensions only",
+    "rear_gross_mm": 65,
+    "aligned_rear_upright_clearance_mm": 35.5,
+    "nominal_external_furniture_margin_mm": 23,
+    "rear_routes": [
+      "direct",
+      "upward",
+      "redesign IO"
+    ],
+    "live_logical_inventory": {
+      "lan_mbps": 1000,
+      "usb3_controller_mbps": 5000,
+      "display_connected": [
+        "HDMI-A-1",
+        "VGA-1"
+      ],
+      "audio": "analog active"
+    },
+    "storage_blocker": {
+      "mount": "/srv",
+      "used_gib_displayed": 268,
+      "filesystem": "ext4",
+      "migration_approved": false
+    },
+    "physical_survey_complete": false,
+    "manufacturing_approved": false,
+    "source": "docs/H7_C120_N1_P03_SERVICEDOCK_2026-11-24.md",
+    "drawing": "n1-p03.svg",
+    "cable_survey": "n1-p03-cables.csv"
+  },
+  "phase1_p04_airrail": {
+    "status": "thermal study; passive monitoring only",
+    "density_kg_m3": 1.2,
+    "cp_j_kg_k": 1005,
+    "heat_scenarios_w_per_node": [
+      30,
+      60,
+      90,
+      120,
+      150
+    ],
+    "fan_outline_mm": 140,
+    "fan_counts_candidate": [
+      0,
+      1,
+      4,
+      7
+    ],
+    "fan_center_layout_4_pair_candidate_mm": [
+      187.5,
+      567.5,
+      947.5,
+      1232.5
+    ],
+    "local_cooling_required": true,
+    "fan_selection_approved": false,
+    "thermal_validated": false,
+    "manufacturing_approved": false,
+    "source": "docs/H7_C120_P04_AIRRAIL_AIRSENSE_2026-11-24.md",
+    "calculator": "airrail.html",
+    "passive_script": "tools/airsense.py"
+  },
+  "phase1_p05_powerrail": {
+    "status": "functional study, not installation",
+    "independent_commercial_psu": true,
+    "psu_support_preference": "independent ventilated support outside HAUGA top",
+    "ups_budget_target_eur_lt": 300,
+    "pre_migration_storage_hosts": [
+      "n2",
+      "n3",
+      "n1_srv_pending"
+    ],
+    "scenario_pf": 0.8,
+    "accessory_ac_w_scenario": 40,
+    "ups_sizing_margin_factor": 1.25,
+    "ups_runtime_goal_min": 10,
+    "shutdown_extra_margin_min": 5,
+    "nut_candidate_primary": "n2 conditional",
+    "actual_ac_w_measured": false,
+    "electrical_validated": false,
+    "manufacturing_approved": false,
+    "source": "docs/H7_C120_P05_POWERRAIL_2026-11-24.md",
+    "calculator": "powerrail.html",
+    "survey": "powerrail-survey.csv"
+  },
+  "phase1_p06_netrail": {
+    "status": "network functional study; no change or benchmark",
+    "topology": "star, H4 USB on n2",
+    "link_mbps": {
+      "n0": null,
+      "n1": 1000,
+      "n2": 1000,
+      "n3": 100
+    },
+    "usb_root_max_mbps": {
+      "n0": 10000,
+      "n1": 5000,
+      "n2": 5000,
+      "n3": 5000
+    },
+    "storage_usb_mbps": {
+      "n2": 480,
+      "n3": 5000
+    },
+    "mtu": 1500,
+    "switch_ports_min_full_7_plus_router": 8,
+    "switch_ports_candidate_growth": 16,
+    "network_upgrade_approved": false,
+    "actual_throughput_measured": false,
+    "manufacturing_approved": false,
+    "source": "docs/H7_C120_P06_NETRAIL_2026-11-24.md",
+    "calculator": "netrail.html",
+    "survey": "netrail-survey.csv"
+  },
+  "historical_r81_tower_2026_11_24": {
+    "module_count": 7,
+    "chassis_dimensions_mm": [
+      1325,
+      310,
+      null
+    ],
+    "use_modes": [
+      "six_removable_supports_on_hauga_within_20kg_total",
+      "same_chassis_floor_standalone",
+      "historical_R2_R3_archived"
+    ],
+    "configuration": "R-8.1 C120: seven straight modular carriers, 0 degrees; independent PSU support preferred",
+    "module_envelope_study_mm": [
+      120,
+      284,
+      280
+    ],
+    "angle_degrees_study": 0,
+    "module_pitch_mm": 190,
+    "module_local_ssd_count_study": 7,
+    "internal_hdd_count": 0,
+    "birch_plywood_base": false,
+    "support_height_study_mm": 107,
+    "support_count_study": 6,
+    "supports_attach_to_hauga": false,
+    "loaded_mass_kg": null,
+    "mechanically_validated": false,
+    "render_status": "current C120 conceptual render, not manufacturing CAD",
+    "long_life_r7": {
+      "status": "historical geometric study; modularity requirements retained",
+      "date": "2026-11-24",
+      "carrier_envelope_candidate_mm": [
+        92,
+        284,
+        280
+      ],
+      "axis_order": [
+        "thickness",
+        "depth",
+        "height"
+      ],
+      "pcb_targets_mm": {
+        "mini_itx": [
+          170,
+          170
+        ],
+        "micro_atx_max": [
+          244,
+          244
+        ]
+      },
+      "angle_deg_study": 42,
+      "pitch_mm_study": 164,
+      "base_mm_study": [
+        1310,
+        305
+      ],
+      "psu_location_verified": false,
+      "cold_swap_only": true,
+      "phase1_inert_template_mm": [
+        244,
+        244
+      ],
+      "manufacturing_approved": false,
+      "source": "docs/H7_R7_LONG_LIFE_2026-11-24.md"
+    },
+    "base_mm": [
+      1325,
+      310
+    ],
+    "guide_envelope_width_mm": 138,
+    "guide_gap_mm": 52,
+    "carrier_gap_mm": 70,
+    "target_loaded_mass_kg": 17,
+    "manufacturer_max_top_load_kg": 20,
+    "manufacturing_approved": false
+  },
+  "h5_r9": {
+    "status": "canonical_design_direction_candidate_dimensions_not_executable",
+    "node_order": [
+      "n4",
+      "n5",
+      "n3",
+      "n2",
+      "n1"
+    ],
+    "base_mm": [
+      990,
+      310
+    ],
+    "pitch_mm": 200,
+    "angle_deg": 0,
+    "carrier_envelope_mm": [
+      120,
+      284,
+      280
+    ],
+    "guide_envelope_mm": 138,
+    "guide_gap_mm": 62,
+    "carrier_gap_mm": 80,
+    "center_x_first_mm": 95,
+    "center_y_mm": 155,
+    "guide_footprint_margin_mm": [
+      26,
+      13
+    ],
+    "base_to_nominal_furniture_margin_mm": [
+      177.5,
+      10
+    ],
+    "fujitsu_dummy_mm": [
+      65,
+      195,
+      190
+    ],
+    "fujitsu_vent_clearance_mm": 200,
+    "fujitsu_adapter": "shared U-Fujitsu P0.3; verify both before duplication",
+    "fujitsu_status": {
+      "n4": "reported functional; exact model pending",
+      "n5": "reported identical; function unverified"
+    },
+    "thermal_compact_approved": false,
+    "wide_fallback_mm": [
+      1325,
+      310
+    ],
+    "wide_fallback_pitch_mm": 270,
+    "manufacturing_approved": false,
+    "render": "index.html",
+    "source": "docs/H5_R9_CANONE_2026-12-04.md"
+  }
+}

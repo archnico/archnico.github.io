@@ -1,17 +1,17 @@
-# La Torre — H-5 R-9 C120 Twin
-**Canone 4 dicembre 2026.** Cinque computer indipendenti, collegati attraverso la LAN. n0 resta esterno. I due Fujitsu gemelli entrano per primi, poi n3, n2 e n1. H-7 è archivio.
+# La Torre — H-5 R-10 C120 Hybrid
+**Canone 4 dicembre 2026.** Cinque computer indipendenti in LAN, n0 esterno. **Due mini-PC OEM + due laptop headless + una motherboard desktop.**
 
-[Render interattivo](index.html) · [Canone H-5](docs/H5_R9_CANONE_2026-12-04.md) · [Registro misure](registro.html) · [Fujitsu P0.3](n4/p03/index.html) · [H-7 R-8.1 storico](r81.html)
+[Render interattivo](index.html) · [Progetto completo R-10](docs/H5_R10_CANONE_2026-12-04.md) · [Registro misure](registro.html) · [Fujitsu P0.3](n4/p03/index.html) · [R-9 storico](r9.html) · [H-7 storico](r81.html)
 
 ## Configurazione
-- **Dock 1 → 5:** n4 | n5 | n3 | n2 | n1.
-- C120 comune 120 × 284 × 280 mm, cinque sedi dritte, base candidata 990 × 310, passo 200, gap guide 62. Il case OEM dei due Fujitsu rimane intatto; un adattatore U-Fujitsu comune, duplicato solo dopo misure e collaudo.
-- DAS H-4 e hub USB a quattro porte separati, n2 host; dischi USB 8/4 TB non migrati automaticamente. n0 laptop fuori torre, tre monitor su futura installazione a bracci.
-- Telaio metallico aperto, nessuna betulla, nessun HDD/UPS sul piano HAUGA, nessuna vite aggiuntiva al mobile (ancoraggio parete prescritto); limite HAUGA 20 kg, obiettivo pesato ≤17 kg.
-- Quote compatte condizionate alla clearance OEM dei Fujitsu, alternativa larga a cinque dock se necessario; nessuna approvazione meccanica, elettrica o termica.
+- Dock 1 → 5: **n4 Q920, n5 Q920 presunto, n3 HP 250 G4, n2 Acer TravelMate P236-M, n1 ASUS H81M-E**.
+- Fujitsu integri; laptop senza display, tastiera e fondo conservati; n1 su porta-PCB protetto. PSU OEM e alimentatori originali, niente bus AC artigianale.
+- C120 comune in pianta 120 × 284; altezze **280 / 280 / 430 / 370 / 280 mm** di studio; base 990 × 310 passo 200 condizionata alla termica OEM. Alternativa 1325 × 310 passo 270 se necessaria.
+- DAS H-4 e hub USB a quattro porte separati, n2 host; dischi non migrati automaticamente. Tre monitor e bracci progetto indipendente.
+- Telaio metallico aperto, sei appoggi, no betulla, no HDD/UPS sul top finale; HAUGA 20 kg limite, target ≤17 kg pesati. Nessuna vite aggiuntiva al mobile, rispettare ancoraggio a parete.
 
-## Percorso incrementale
-Fase 0 storage separato. Fase 1 n4 pioniere; fase 2 n5 gemello; fase 3 n3; fase 4 n2; fase 5 n1. Ogni fase si chiude con una capacità in più e mantenendo i nodi non ancora migrati operativi. I bracci monitor sono un progetto indipendente. Per gate, misure e criteri fare riferimento al [canone H-5](docs/H5_R9_CANONE_2026-12-04.md).
+## Roadmap
+Fase 0 storage/backup; 1 n4 pioniere; 2 n5; 3 n3; 4 n2; 5 n1. Ogni fase mantiene operativi i nodi non migrati. **NO-GO fabbricazione:** misurare corpi, griglie, spine, ritenute, massa, termica, baricentro, estrazione e alimentazioni. [Canone completo e criteri](docs/H5_R10_CANONE_2026-12-04.md).
 
-## Studi conservati
-[Archivio completo H-7](README-H7-R81-storico.md) · [R-8.1 render](r81.html) · [FB-1](fb1.html) · [R-8 stretto](r8.html). Dettagli riusabili: [n4 P0.3](n4/p03/README.md), [AirRail](airrail.html), [PowerRail](powerrail.html), [NetRail](netrail.html); quote di sistema H-7 e fase n1 pioniere nei vecchi documenti sono storiche.
+## Archivio
+[H-5 R-9](README-H5-R9-storico.md) · [H-7 R-8.1](README-H7-R81-storico.md) · [FB-1](fb1.html) · [R-8 stretto](r8.html). Dettagli riusabili: [n4 P0.3](n4/p03/README.md), [AirRail](airrail.html), [PowerRail](powerrail.html), [NetRail](netrail.html); quote di sistema e sequenze precedenti sono storiche.
