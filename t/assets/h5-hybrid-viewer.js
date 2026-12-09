@@ -199,10 +199,10 @@ function rotBox(cx,cy,z,w,d,h,angle,color,group='',name='',opa=1,emphasis=false)
  polyPrism([...bottom,...top],color,group,name,opa,emphasis);
 }
 
-// R-10 canonical tower: straight layout uses zero in-plan rotation.
+// R-11 canonical tower: straight layout uses zero in-plan rotation.
 // 5 straight cartridges, 0 degrees. Envelope study 990 x 310 mm vs 1345 x 330 mm HAUGA inner top.
 // No load on lip; no birch plywood, no HDD inside compute H-5.
-const FB={length:990,depth:310,angle:Math.PI*0/180,pitch:200,first:95,cy:155}; // R10 C120 Hybrid
+const FB={length:990,depth:310,angle:Math.PI*0/180,pitch:200,first:95,cy:155}; // R11 C120 Hybrid
 function fbPoint(i,u,v,z){const a=FB.angle,c=Math.cos(a),sn=Math.sin(a);return [FB.first+i*FB.pitch+u*c-v*sn,FB.cy+u*sn+v*c,z];}
 function fbBox(i,u,v,z,w,d,h,color,group,name,opa=1){
  const p=fbPoint(i,u,v,z);
@@ -215,7 +215,7 @@ function fbBox(i,u,v,z,w,d,h,color,group,name,opa=1){
  rotBox(p[0],p[1],z+lifted+exploded+adapterLift,w,d,h,FB.angle,color,group,name,opa);
 }
 function fbWire(i,pts,color,group,width=2){wire(pts.map(([u,v,z])=>fbPoint(i,u,v,z)),color,width,group);}
-// R-10: one fixed side-support frame per bay, distinct from the coloured moving
+// R-11: one fixed side-support frame per bay, distinct from the coloured moving
 // cartridge cheeks. In local (u,v), adjacent bay axes are pitch*cos(0°)=200 mm
 // apart; 120 mm moving width gives 80 mm available for guides and clearance.
 // Fixed lateral features stay at |u|>=63 mm, outside the moving cheek (|u|<=60 mm)
@@ -266,7 +266,7 @@ function fishboneCartridge(i,detail=false,keepNoPSU=true){
  for(const v of [-137,137])fbBox(i,0,v,137,120,8,16,nodeColors[i],id,'Traversa e fermo cartuccia',1);
  if(i<2){
   for(const v of [-105,30])fbBox(i,0,v,137,104,20,14,C.metal,ad,'Sella U-Fujitsu · posizione indicativa P0.3',1);
-  fbBox(i,0,-33.5,151,58.7,191,185,'#263941',id,'Fujitsu OEM · Q920 58,7×191×185 · '+(i===0?'modello identificato':'identità da confermare')+' · PSU integrato',1);
+  fbBox(i,0,-33.5,151,58.7,191,185,'#263941',id,'Fujitsu OEM · Q920 58,7×191×185 · '+(i===0?'n4 censito 07/12 · i3-4170T · 4 GB · HDD 500 GB':'identità da confermare')+' · PSU integrato',1);
   fbBox(i,0,-129.5,154,54,1,179,'#52656b',id,'Fronte OEM simbolico · non quotare aperture',1);
   for(const z of [178,189,200])fbBox(i,0,-130.5,z,35,1,4,'#1c3038',id,'Dettaglio frontale simbolico',1);
   fbBox(i,0,-130.5,318,10,1,9,C.accent,id,'Pulsante indicativo in alto · orientamento OEM da verificare',1);
@@ -356,10 +356,10 @@ function fishboneTower(onlyIndex=null){
   const x=FB.first+onlyIndex*FB.pitch;
   text3([x,FB.cy,127+MOD_H[onlyIndex]+32],'CARTUCCIA '+NODES[onlyIndex]+' · 0° IN PIANTA · 120 × 284 mm',C.accent,10,'DIM');
  }
- $('variant-pill').textContent=onlyIndex===null?'H-5 · R-10 · CINQUE PC':'MODULO · '+NODES[onlyIndex];
+ $('variant-pill').textContent=onlyIndex===null?'H-5 · R-11 · CINQUE PC':'MODULO · '+NODES[onlyIndex];
  return L;
 }
-// Detailed single-cartridge view: same R-10 geometry as the tower, with the PCB/cable
+// Detailed single-cartridge view: same R-11 geometry as the tower, with the PCB/cable
 // clearance envelope and an extraction-path indicator. No fictitious PSU box.
 function fbModuleDetail(i){
  const L=FB.length,D=FB.depth;
@@ -515,7 +515,7 @@ function embedTowerAt(originX,originY,baseZ,where){
   faces=prev.faces;lines=prev.lines;labels=prev.labels;
   state.scene=prev.scene;state.n=prev.n;state.showUPS=prev.showUPS;state.standpads=prev.standpads;
   $('variant-pill').textContent=where==='floor'?'UNA TORRE H-5 · AUTONOMA':'UNA TORRE H-5 · SUL MOBILE';
-  if(where!=='floor')$('scene-subtitle').textContent='H-5 R-10 in pianta · 5 PC · 6 appoggi smontabili · massa e struttura da verificare';
+  if(where!=='floor')$('scene-subtitle').textContent='H-5 R-11 in pianta · 5 PC · 6 appoggi smontabili · massa e struttura da verificare';
  }
  // Rotazione rigida +90° (nessuna specchiatura); il retro I/O è verso x minore, cioè il muro.
  const place=p=>[originX+FB.depth-p[1],originY+p[0],baseZ+p[2]];
@@ -688,7 +688,7 @@ function lipDetailScene(){
 }
 
 // Variant on the floor: same five cartridges / same upper structural frame.
-// The native R-10 sits at z=107 on HAUGA risers. To sit on floor skids, the whole
+// The native R-11 sits at z=107 on HAUGA risers. To sit on floor skids, the whole
 // assembled upper geometry is lowered by 90 mm. No cabinet risers or wood panel.
 // The base components are shifted downward so they touch the lowered frame at z=1
 // without solid intersections; this is still a concept, not a validated load-bearing base.
@@ -1001,12 +1001,12 @@ function roomScene(){
   const hDimMark=roomMark();
   dimension([cabX,cabY,0],[cabX+M.cab.depth,cabY,0],'355 mm · profondità MISURATA',[0,-84,0],'#81d6d8');
   dimension([cabX,cabY,0],[cabX,cabY+M.cab.width,0],'1370 mm · mobile MISURATO',[-100,0,0],'#81d6d8');
-   dimension([plateStartX,1840,mount.baseZ],[plateStartX+FB.depth,1840,mount.baseZ],'310 mm · profondità R-10',[0,-85,0],'#e7c38a');
+   dimension([plateStartX,1840,mount.baseZ],[plateStartX+FB.depth,1840,mount.baseZ],'310 mm · profondità R-11',[0,-85,0],'#e7c38a');
    dimension([plateStartX,mount.plateY,mount.baseZ],[plateStartX,mount.plateY+FB.length,mount.baseZ],'990 mm · lunghezza in pianta',[-95,0,0],'#e7c38a');
    dimension([plateStartX,1840,mount.baseZ],[plateStartX,1840,mount.baseZ+557],'557 mm · H max dal piano (studio)',[0,-92,0],'#8ac4f1');
   dimension([24,1840,573],[plateStartX,1840,573],'Retro illustrativo · distanza reale da misurare',[0,-145,0],'#80d4e8');
-   text3([390,2405,mount.baseZ+580],'H-5 R-10 · 5 CARTUCCE PERPENDICOLARI · 990 × 310 mm',C.accent,10,'DIM');
-   text3([285,1805,mount.baseZ+610],'R-10 · NO BETULLA · TOP IKEA MAX 20 KG · PESO DA VERIFICARE',C.accent,10,'DIM');
+   text3([390,2405,mount.baseZ+580],'H-5 R-11 · 5 CARTUCCE PERPENDICOLARI · 990 × 310 mm',C.accent,10,'DIM');
+   text3([285,1805,mount.baseZ+610],'R-11 · NO BETULLA · TOP IKEA MAX 20 KG · PESO DA VERIFICARE',C.accent,10,'DIM');
   roomTransform(hDimMark,hPlace,hNormal);
   if(state.scene!=='cabinet'){
    dimension([0,0,0],[roomW,0,0],'5000 mm · stanza circa',[0,-118,0],'#a8d6ee');
@@ -1027,11 +1027,11 @@ function roomScene(){
 }
 
 function make(){faces=[];lines=[];labels=[];let width=356+state.n*96,limit=178+state.n*96;
- $('variant-pill').textContent='H-5 R-10 · C120 HYBRID';
+ $('variant-pill').textContent='H-5 R-11 · C120 HYBRID';
  if(state.scene==='haugadetail'){ $('variant-pill').textContent='IKEA HAUGA · 004.150.47';return haugaDetailScene();}
  if(state.scene==='lipdetail'){ $('variant-pill').textContent='R-2 · PORTALE INDIPENDENTE';return lipDetailScene();}
  if(['room','workstation','cabinet','light','storage','desk'].includes(state.scene)){
-   $('variant-pill').textContent='R-10 · 5 PC + DAS H-4 SEPARATO';
+   $('variant-pill').textContent='R-11 · 5 PC + DAS H-4 SEPARATO';
   return roomScene();
  }
  if(state.scene==='standalone')return standaloneTower();
@@ -1141,7 +1141,7 @@ function clearSelection(){state.selected=null;state.selectedName='';$('inspector
 function select(id,name='',at=null){state.selected=id;state.selectedName=name;
  const chosenModule=/^(?:P|A|PCB)([1-5])$/.exec(id);if(chosenModule)state.focusIndex=Number(chosenModule[1])-1;
  const title=$('part-title'),desc=$('part-desc'),tags=$('part-tags');let t='Elemento',d='',tt=[];
- if(/^P[1-5]$/.test(id)){const i=Number(id[1])-1;t='Dock '+id+' · '+NODES[i]+' · '+MODELS[i];d=i<2?'Q920 in case OEM, PSU interno, 58,7 × 191 × 185 mm in verticale. n4 identificato; n5 presunto gemello, non collaudato.':i<4?'Laptop senza display, tastiera, touchpad e fondo OEM conservati. Dima nominale di studio, porte e ventilazione da rilevare.':'ASUS H81M-E, scheda su distanziali e PSU originale separato; quote e staffe da rilevare.';tt=['C120 · H '+MOD_H[i]+' mm','passo 200 mm · candidato','NO-GO fabbricazione','estrazione a freddo']}
+ if(/^P[1-5]$/.test(id)){const i=Number(id[1])-1;t='Dock '+id+' · '+NODES[i]+' · '+MODELS[i];d=i<2?'Q920 in case OEM, PSU interno, 58,7 × 191 × 185 mm in verticale. '+(i===0?'Censimento 07/12: i3-4170T 2c/4t, 4 GB DDR3-1600, 1 slot libero, max 16 GB nominali, HDD HGST 500 GB; SSD previsto, non installato. Quote nominali, griglie e massa da rilevare.':'n5 presunto gemello: hardware e avvio non verificati.')+'':i<4?'Laptop senza display, tastiera, touchpad e fondo OEM conservati. Dima nominale di studio, porte e ventilazione da rilevare.':'ASUS H81M-E, scheda su distanziali e PSU originale separato; quote e staffe da rilevare.';tt=['C120 · H '+MOD_H[i]+' mm','passo 200 mm · candidato','NO-GO fabbricazione','estrazione a freddo']}
  else if(/^A[1-5]$/.test(id)){const i=Number(id[1])-1;t='Adattatore · '+NODES[i];d=i<2?'U-Fujitsu P0.3: selle indicative, ritenute positive dopo rilievo griglie.':i<4?'Culla verticale laptop: due selle, montanti mobili e fermi removibili; non forare la scocca, verificare griglie, porte, fondo e contatti.':'Distanziali e supporti scheda: misure reali dei fori e componenti obbligatorie.';tt=['metallo · studio','NO stampa esecutiva']}
  else if(id==='DOCK'){t='Sede di appoggio reale del cassetto';d='Ogni linguetta mobile entra dall’alto nel ricevitore fisso a U: il fondo è a z=52 mm e la spalla sulle guance è a z=89 mm. La U si collega tramite traversini inferiori ai due longheroni fissi e alle traverse della campata, poi al telaio di base; NON alle X posteriori. Fermo anti-sollevamento separato e rimovibile, ancora da dimensionare.';tt=['2 sedi inferiori','costole di rinforzo','guida superiore distinta','portata da testare']}
  else if(id==='LOCK'){t='Due fermi di ritenuta indipendenti';d='Una spina anteriore e una posteriore passano 4 mm sopra le spalle delle sedi, impedendo il sollevamento oltre quel gioco. Si estraggono a mano prima di sollevare il modulo, dopo avere scollegato tutti i cavi. Staffe, fori e carichi sono da progettare e testare: la demo li tratta come entrambi sbloccati con un comando.';tt=['anteriore + posteriore','4 mm gioco ipotetico','prima scollegare i cavi','prototipo da testare']}
@@ -1163,14 +1163,14 @@ function select(id,name='',at=null){state.selected=id;state.selectedName=name;
   else if(id==='FLOOR'){t='Pavimento del locale';d='Piano di riferimento dell’angolo stanza. Le misure sono schematiche e servono a confrontare ingombri e percorsi.';tt=['base metrica','solo contesto']}
   else if(id==='LIP'){t='Spalletta a U del mobile';d='Risalto su tre lati, alto 90 mm e spesso 10 mm misurati. Progetto R-2: nessun carico o fissaggio della Torre su HAUGA. Il telaio portante è esterno e arriva a pavimento.';tt=['H90 e spessore 10 mm misurati','non portante per Torre','nessuna vite aggiuntiva']}
  else if(id==='LIGHTBASE'){t='Base reticolare alleggerita R-3';d='Travi reticolari sottili e correnti sul perimetro al posto della pesante piastra piena da 18 mm. La geometria è un concept: non provata a flessione, giunti, vibrazione e resistenza a estrazione dei moduli. Richiesto CAD e collaudo con carico inerte.';tt=['mass budget ~1,8 kg','base autoportante a pavimento','non stampare senza verifica'];}
- else if(id==='LIGHTSUPPORT'){t='Sei rialzi metallici smontabili R-10';d='Supporti di studio ~107 mm, posati sul piano interno HAUGA, senza caricare la spalletta da 90 mm. Da verificare antiscivolo, fissaggi al telaio, reazioni e massa totale entro 20 kg.';tt=['6 appoggi','nessuna vite nel mobile','collaudo necessario'];}
+ else if(id==='LIGHTSUPPORT'){t='Sei rialzi metallici smontabili R-11';d='Supporti di studio ~107 mm, posati sul piano interno HAUGA, senza caricare la spalletta da 90 mm. Da verificare antiscivolo, fissaggi al telaio, reazioni e massa totale entro 20 kg.';tt=['6 appoggi','nessuna vite nel mobile','collaudo necessario'];}
  else if(id==='STANDRAIL'){t='Longheroni aggiuntivi eliminati';d='La base autonoma riutilizza il telaio a scala H-5 senza una seconda coppia di longheroni a pavimento. Sotto il telaio sono ora raffigurate sei scarpe di appoggio. La portata reale deve essere verificata.';tt=['nessun doppio longherone','6 scarpe basse','rigidezza da collaudare'];}
  else if(id==='STANDCROSS'){t='Traverse inferiori aggiuntive eliminate';d='Non vengono più raffigurate traverse a pavimento che sembrino passare davanti alle motherboard. Rimangono le cinque traverse del telaio superiore, fisicamente sotto le cartucce. Torsione e flessione rimangono da verificare.';tt=['nessuna traversa aggiuntiva a terra','7 traversi nel telaio','calcoli aperti'];}
  else if(id==='STANDPAD'){t='Ali stabilizzatrici opzionali';d='Quattro pattini frontali e posteriori removibili, disattivati per impostazione iniziale. Sono un possibile aumento della base di appoggio, NON componenti obbligatori: solo le misure di masse, baricentro e urti possono determinarne la necessità.';tt=['4 ali opzionali','inizialmente nascoste','antiribaltamento NON verificato'];}
  else if(id==='STANDRUBBER'){t='Appoggi antiscivolo delle sei scarpe';d='Sottili contatti elastomerici schematici tra pavimento e scarpe rigide, oltre ai contatti delle ali se attivate. Attrito, cedevolezza e carichi puntuali devono essere misurati prima di usare la Torre sul pavimento.';tt=['6 scarpe basse','attrito non misurato','pavimento da verificare'];}
  else if(id==='STANDJOINT'){t='Sei scarpe rigide di appoggio a pavimento';d='Sei piattelli bassi sotto i due longheroni del telaio H-5; lo trasferimento del peso avviene tramite contatto al livello z=1 mm, non tramite nuove travi che attraversano la prospettiva delle motherboard. Spessori, bulloneria, rigidità e materiali sono di studio.';tt=['6 scarpe di appoggio','nessuna trave aggiuntiva','carichi da misurare'];}
  else if(id==='FLOORREF'){t='Suolo di riferimento';d='Il piano e la griglia rappresentano il pavimento nella vista autonoma: non sono una piastra aggiunta né un elemento di supporto. La Torre è sostenuta dai profilati metallici e dai piedi antiscivolo.';tt=['riferimento visivo','non strutturale'];}
- else if(id==='LIGHTPAD'){t='Piattelli di ripartizione R-10';d='Sei basi indicative 72 × 54 mm su HAUGA; verificare materiale, posizione rispetto ai pannelli portanti, deformazione, attrito e carico concentrato.';tt=['top max 20 kg','test a carico inerte','non sulla spalletta'];}
+ else if(id==='LIGHTPAD'){t='Piattelli di ripartizione R-11';d='Sei basi indicative 72 × 54 mm su HAUGA; verificare materiale, posizione rispetto ai pannelli portanti, deformazione, attrito e carico concentrato.';tt=['top max 20 kg','test a carico inerte','non sulla spalletta'];}
  else if(id==='PORTAL'){t='Portale R-2 con quattro montanti a terra';d='Supporto indipendente studiato attorno al mobile: quattro montanti 40×40, due traversi superiori a campata intera, piastra 1130×450 e bracci laterali. Bordo basso dei traversi a 560 mm: 20 mm teorici liberi sopra HAUGA. Larghezza telaio 1470 mm richiede 50 mm per lato, ma le scarpe richiedono 55 mm + tolleranze: riservare almeno 60 mm per lato. Nessuna vite nel mobile né carico sul piano IKEA. Necessari verifiche di spazio, vibrazione, flessione, ribaltamento e controventi; possibili vincoli al muro indipendenti.';tt=['portata HAUGA: 20 kg, non impiegata','R-2 senza viti nel mobile','portale 1470 mm','solo studio']}
  else if(id==='PORTALBRACE'){t='Controventi laterali';d='Ogni fianco fuori sagoma del mobile ha traversa bassa, alta e diagonale; nessun traverso davanti ai cassetti. Il controvento in direzione trasversale e gli eventuali vincoli al muro sono ancora da definire.';tt=['solo sui fianchi','accesso cassetti libero','verifica torsione']}
  else if(id==='PORTALFOOT'){t='Piedi indipendenti a pavimento';d='Quattro piastre orientative per sostenere il portale senza utilizzare il mobile. Verificare livellamento, materiale del pavimento, appoggio e anti-scorrimento; non sostituiscono verifica antiribaltamento.';tt=['quattro contatti pavimento','nessuna vite su HAUGA','non certificato']}
@@ -1212,7 +1212,7 @@ function select(id,name='',at=null){state.selected=id;state.selectedName=name;
   else if(id==='DESKSATLEFT'){t='Satellite 3 · multilivello';d='Satellite piccolo precedentemente sulla scrivania, ora sul ripiano superiore.';tt=['7 × 9 × 17,5 cm','ripiano superiore']}
   else if(id==='DESKSATRIGHT'){t='Satellite 4 · multilivello';d='Altro satellite piccolo, ora sul ripiano superiore; il piano della scrivania resta libero.';tt=['7 × 9 × 17,5 cm','ripiano superiore']}
  else if(/^PCB[1-5]$/.test(id)){t='Scheda madre '+id;d='n1 ASUS H81M-E: dima 226×175 mm da registro, componenti semplificati. Foratura, dissipatore, RAM, connettori e orientamento DA RILEVARE prima di produrre adattatori.';tt=['scheda madre','dati ILLUSTRATIVI','n1 ~226×175 mm','fori da rilevare'];}
- else if(/^F[1-6]$/.test(id)){t=partDescriptions[id];d='Nel render R-10 è presente soltanto una sagoma AirRail opzionale da 140 mm sopra n1; rimuovere dalla corsa prima di estrarre. Nessuna ventola approvata. In H-5 non ci sono HDD da raffreddare (lo storage è nel DAS H-4 separato). Posizione, ingombro, fissaggi, cablaggio, griglia dita e portata di ventole reali sono APERTI.';tt=['sagoma opzionale 140 mm','AirRail non dimensionata','no HDD in H-5','test termico da eseguire']}
+ else if(/^F[1-6]$/.test(id)){t=partDescriptions[id];d='Nel render R-11 è presente soltanto una sagoma AirRail opzionale da 140 mm sopra n1; rimuovere dalla corsa prima di estrarre. Nessuna ventola approvata. In H-5 non ci sono HDD da raffreddare (lo storage è nel DAS H-4 separato). Posizione, ingombro, fissaggi, cablaggio, griglia dita e portata di ventole reali sono APERTI.';tt=['sagoma opzionale 140 mm','AirRail non dimensionata','no HDD in H-5','test termico da eseguire']}
  else if(id==='FANMOUNT'){t='Supporti ventole fissi e rimovibili';d='Due staffe per ventola sulla trave anteriore. Le ventole sono davanti al volume estraibile, non sopra le maniglie; servono solo al raffreddamento compute perché in H-5 non ci sono HDD. Attacchi, viti, materiale, griglia dita e ritenuta da collaudare.';tt=['y=16–49 mm','12 staffe','nessun vano aggiunto','no HDD in H-5']}
  else if(id==='FANPOWER'){t='Alimentazione e controllo indipendenti';d='Sei icone ventola da 0,12 A nominali ciascuna: 0,72 A e 8,64 W nominali totali a 12 V. Alimentatore commerciale 12 V e controller PWM multi-canale compatibili, margine di avvio e protezione da verificare. Monitoraggio tachimetrico per ventola e profilo fail-safe; niente collegamenti improvvisati a più PC.';tt=['12 V DC','0,72 A nominali','6 tachimetri']}
  else if(id==='FRAME'){t='Telaio portante, metallo candidato';d='Schema aperto a scala: due longheroni longitudinali, due testate e cinque traverse di ripartizione (una sotto ogni vano) in modo che pattini inferiori e montanti laterali scarichino tutti sulla stessa struttura. I profili metallici 2020 sono soltanto candidati; sezioni, giunti, stabilità, carichi concentrati e massa dei nuovi sostegni sono da calcolare. Non presumere travi stampate portanti.';tt=['telaio a scala','7 traverse','giunti da dimensionare','nessuna verifica carichi']}
@@ -1247,14 +1247,14 @@ function scene(mode){if(state.scene==='thermal'&&mode!=='thermal'){state.airflow
   storage:['TORRINO H-4 · 4 BAY + HUB 4 PORTE','DAS SATA inizialmente vuoto · 8 TB e 4 TB esterni USB nell’hub · n2 host'],
   desk:['POSTAZIONE · LAPTOP E TELEFONO SU LEGGIO','Tastiera, mouse e sei USB-C a sinistra · due cavi collegati'],
   thermal:['VENTILAZIONE · 2 SAGOME AIRRAIL OPZIONALI','Schema da verificare sul prototipo · nessuna simulazione CFD'],
-  standalone:['TORRE H-5 · AUTONOMA A TERRA','Stessi cinque moduli R-10 · sei scarpe basse · ali opzionali attivabili · stabilità da collaudare'],
-  tower:['TORRE H-5 · R-10 C120 HYBRID','Dock 1–5: n4 · n5 · n3 · n2 · n1 | Q920 + gemello presunto · due laptop headless · una PCB'],
+  standalone:['TORRE H-5 · AUTONOMA A TERRA','Stessi cinque moduli R-11 · sei scarpe basse · ali opzionali attivabili · stabilità da collaudare'],
+  tower:['TORRE H-5 · R-11 C120 HYBRID','Dock 1–5: n4 · n5 · n3 · n2 · n1 | Q920 + gemello presunto · due laptop headless · una PCB'],
   rear:['RETRO · fascia delle prese libera','X basse sotto le porte; appoggio cassetti sulle sedi inferiori'],
-  module:['CARTUCCIA R-10 · DETTAGLIO MODULARE','C120 · altezze specifiche · ritenute e porte da rilevare'],
+  module:['CARTUCCIA R-11 · DETTAGLIO MODULARE','C120 · altezze specifiche · ritenute e porte da rilevare'],
   ups:['UPS LATERALE · indipendente dalla stampa','99×410×280 mm · 13,1 kg sul piano · 4 IEC backup + 4 solo surge'],
   room:['STANZA 5 × 5 × 3 m · H-5 E DAS SEPARATI','HAUGA e H-5 sulla parete senza finestra · mobili marroni sulla parete finestra'],
-  cabinet:['H-5 R-10 · DETTAGLIO SUL MOBILE HAUGA','Sei appoggi metallici, senza viti nel mobile · massa e carico da verificare'],
-  light:['H-5 R-10 · SENZA PIASTRA DI BETULLA','Guide e cassetti distinti · alimentazioni non collocate · verifica fisica obbligatoria'],
+  cabinet:['H-5 R-11 · DETTAGLIO SUL MOBILE HAUGA','Sei appoggi metallici, senza viti nel mobile · massa e carico da verificare'],
+  light:['H-5 R-11 · SENZA PIASTRA DI BETULLA','Guide e cassetti distinti · alimentazioni non collocate · verifica fisica obbligatoria'],
   haugadetail:['IKEA HAUGA · MOBILE REALE','2 vani / 2 cassetti / 4 pomelli · top max 20 kg · catalogo e rilievo'],
   lipdetail:['H-5 R-2 · CONTATTO ZERO COL MOBILE','Sezione: portale portante, U libera, quattro piedi a terra, Torre removibile'],
   workstation:['POSTAZIONE · dettaglio dei tre supporti a muro','Piastra, doppio snodo, attacco VESA: ogni elemento si seleziona al clic']
@@ -1263,10 +1263,10 @@ function scene(mode){if(state.scene==='thermal'&&mode!=='thermal'){state.airflow
  const note=document.querySelector('.viewmark'),foot=document.querySelector('footer span:first-child');
  if(note)note.textContent=mode==='standalone'
    ?'AUTONOMA A TERRA · BASE METALLICA, NO BETULLA · PROTOTIPO NON COLLAUDATO'
-   :'R-10 · HAUGA MAX 20 kg · DAS SEPARATO · STUDIO NON ESECUTIVO';
+   :'R-11 · HAUGA MAX 20 kg · DAS SEPARATO · STUDIO NON ESECUTIVO';
  if(foot)foot.textContent=mode==='standalone'
    ?'H-5 · base a terra ~418 mm / ~616 mm con ali · ingombri e stabilità da verificare'
-   :'H-5 R-10 C120 · studio 990 × 310 mm · HAUGA max 20 kg · massa da verificare';
+   :'H-5 R-11 C120 · studio 990 × 310 mm · HAUGA max 20 kg · massa da verificare';
  buttonGroup('[data-preset]',document.querySelector('[data-preset="'+(mode==='standalone'?'autonoma':mode)+'"]'));buttonGroup('[data-scene]',document.querySelector(`[data-scene="${mode}"]`));clearSelection();
 }
 function moduleCamera(side){
@@ -1393,7 +1393,7 @@ function syncQuick(){for(const [id,val] of [['qdims',state.dims],['qfan',state.c
   'Fujitsu: 200 mm liberi sulle griglie secondo manuale già acquisito. Passo 200 mm NON garantisce clearance; verificare entrambe le unità OEM.',
   'NO-GO: alimentatori laptop originali e PSU n1 separati; loro sede da rilevare.',
   'n1 ASUS H81M-E 226×175 mm da registro; fori, dissipatore, RAM, connettori da rilevare.',
-  'HAUGA max 20 kg e ancoraggio a parete obbligatorio; massa R-10 non misurata.',
+  'HAUGA max 20 kg e ancoraggio a parete obbligatorio; massa R-11 non misurata.',
   'Guide: gioco nominale 3 mm/lato, 62 mm tra guide fisse contigue; stretto per viti e utensili.',
   'Ventole: sola sagoma opzionale n1, da rimuovere prima di estrarre; nessuna ventola approvata.',
   'Cavi: linea tratteggiata NON solida; posa, diametri, curve, separazione AC/DC da progettare.',
@@ -1435,7 +1435,7 @@ new ResizeObserver(dimensions).observe(vp);dimensions();scene(({'#tower':'tower'
     details.open=false;
     details.style.cssText='margin:0 0 10px;padding:10px 12px;border:1px solid #7a5a3a;background:#241b12;border-radius:10px;';
     const summary=document.createElement('summary');
-    summary.textContent='HANDOFF · H-5 R-10';
+    summary.textContent='HANDOFF · H-5 R-11';
     summary.style.cssText='cursor:pointer;font-weight:750;color:#ffd89a;';
     details.appendChild(summary);
     const badge=document.createElement('div');
@@ -1451,7 +1451,7 @@ new ResizeObserver(dimensions).observe(vp);dimensions();scene(({'#tower':'tower'
     btn.textContent='Copia riepilogo handoff';
     btn.style.cssText='width:100%;padding:7px 9px;border:1px solid #5a4028;border-radius:7px;background:#3a2a18;color:#ffe7bc;font-size:11px;font-weight:700;cursor:pointer;';
     btn.addEventListener('click',function(){
-      const text='H-5 R-10 C120 Hybrid handoff: Geometria illustrativa; NO-GO stampa; PSU non collocato; n1 226x175 mm da registro; n3/n2 headless con C120 H430/370; HAUGA max 20 kg; guide/cavi/ventole/estrazione/struttura non validati; geometria R-10 candidata.';
+      const text='H-5 R-11 C120 Hybrid handoff: Geometria illustrativa; NO-GO stampa; PSU non collocato; n1 226x175 mm da registro; n3/n2 headless con C120 H430/370; HAUGA max 20 kg; guide/cavi/ventole/estrazione/struttura non validati; geometria R-11 candidata.';
       if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(text).then(function(){btn.textContent='Copiato';setTimeout(function(){btn.textContent='Copia riepilogo handoff';},1200);}).catch(function(){});
       }

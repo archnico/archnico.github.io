@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-09",
   "units": "mm",
-  "model": "H-5 R-9 C120 Twin",
+  "model": "H-5 R-11 C120 Hybrid",
   "furniture": {
     "measured": {
       "width": 1370,
@@ -90,7 +90,7 @@
       "same_chassis_floor_standalone",
       "historical_R2_R3_archived"
     ],
-    "configuration": "H-5 R-10: five C120 docks; two OEM Q920 (n5 presumed), two headless laptop decks, one desktop PCB",
+    "configuration": "H-5 R-11: five C120 docks; two OEM Q920 (n5 presumed), two headless laptop decks, one desktop PCB",
     "module_envelope_study_mm": [
       120,
       284,
@@ -106,7 +106,7 @@
     "supports_attach_to_hauga": false,
     "loaded_mass_kg": null,
     "mechanically_validated": false,
-    "render_status": "H-5 R-10 hybrid conceptual geometry; not manufacturing CAD",
+    "render_status": "H-5 R-11: inventario n4 da riepilogo censimento; geometria R-10 invariata, non CAD esecutivo",
     "long_life_r7": {
       "status": "historical geometric study; modularity requirements retained",
       "date": "2026-11-24",
@@ -418,9 +418,9 @@
     "render_status": "historical FB-1; not current"
   },
   "current_decision": {
-    "date": "2026-12-04",
-    "revision": "H-5 R-10 C120 Hybrid",
-    "source": "docs/H5_R10_CANONE_2026-12-04.md",
+    "date": "2026-12-09",
+    "revision": "H-5 R-11 C120 Hybrid",
+    "source": "docs/H5_R11_CANONE_2026-12-09.md",
     "render": "index.html",
     "geometry_frozen_for_manufacture": false,
     "nominal_inner_top_mm": [
@@ -906,5 +906,141 @@
     "max_height_from_inner_top_mm": 557,
     "max_swept_height_from_inner_top_mm": 837,
     "hand_allowance_study_mm": 70
+  },
+  "h5_r11": {
+    "status": "canonical_direction_candidate_dimensions_not_executable",
+    "node_order": [
+      "n4",
+      "n5",
+      "n3",
+      "n2",
+      "n1"
+    ],
+    "base_mm": [
+      990,
+      310
+    ],
+    "pitch_mm": 200,
+    "angle_deg": 0,
+    "carrier_envelope_mm": [
+      120,
+      284,
+      null
+    ],
+    "guide_envelope_mm": 138,
+    "guide_gap_mm": 62,
+    "carrier_gap_mm": 80,
+    "center_x_first_mm": 95,
+    "center_y_mm": 155,
+    "guide_footprint_margin_mm": [
+      26,
+      13
+    ],
+    "base_to_nominal_furniture_margin_mm": [
+      177.5,
+      10
+    ],
+    "fujitsu_dummy_mm": [
+      65,
+      195,
+      190
+    ],
+    "fujitsu_vent_clearance_mm": 200,
+    "fujitsu_adapter": "shared U-Fujitsu P0.3; verify both before duplication",
+    "fujitsu_status": {
+      "n4": "Q920; riepilogo censimento 2026-12-07: i3-4170T · 2c/4t · 4 GB DDR3-1600 · HDD HGST 500 GB",
+      "n5": "presumed Q920; identity/config/function unverified"
+    },
+    "thermal_compact_approved": false,
+    "wide_fallback_mm": [
+      1325,
+      310
+    ],
+    "wide_fallback_pitch_mm": 270,
+    "manufacturing_approved": false,
+    "render": "index.html",
+    "source": "docs/H5_R11_CANONE_2026-12-09.md",
+    "carrier_heights_mm": [
+      280,
+      280,
+      430,
+      370,
+      280
+    ],
+    "carrier_footprint_mm": [
+      120,
+      284
+    ],
+    "fujitsu_nominal_mm": [
+      58.7,
+      191,
+      185
+    ],
+    "laptop_decks_mm": {
+      "n3": {
+        "model": "HP 250 G4",
+        "w_d_h": [
+          25,
+          255,
+          385
+        ],
+        "status": "rounded touch-model full product reference, actual deck unmeasured"
+      },
+      "n2": {
+        "model": "Acer TravelMate P236-M",
+        "w_d_h": [
+          19.65,
+          228,
+          327
+        ],
+        "status": "manufacturer full product reference; actual deck unmeasured"
+      }
+    },
+    "laptop_mode": "remove display only first; keyboard, touchpad, deck and bottom retained",
+    "n1_board_mm": [
+      226,
+      175
+    ],
+    "n1_board_status": "registry approximation; real holes/components unknown",
+    "fujitsu_body_gap_compact_mm": 141.3,
+    "fujitsu_body_gap_wide_mm": 211.3,
+    "laptop_depth_reserve_total_mm": {
+      "n3": 29,
+      "n2": 56
+    },
+    "lift_study_mm": 280,
+    "max_height_from_inner_top_mm": 557,
+    "max_swept_height_from_inner_top_mm": 837,
+    "hand_allowance_study_mm": 70,
+    "n4_inventory": {
+      "source": "Riepilogo del censimento CMD del 7 dicembre 2026; rapporto TXT originale non riesaminato in questa revisione",
+      "date": "2026-12-07",
+      "model": "Fujitsu ESPRIMO Q920",
+      "motherboard": "Fujitsu D3233-A1",
+      "chipset": "Intel Q87",
+      "cpu": "Intel Core i3-4170T",
+      "cpu_ghz": 3.2,
+      "cores": 2,
+      "threads": 4,
+      "gpu": "Intel HD 4400",
+      "ram_gb": 4,
+      "ram_type": "Samsung DDR3-1600 SO-DIMM",
+      "ram_slots": 2,
+      "ram_slots_free": 1,
+      "ram_max_gb_nominal": 16,
+      "storage": "HGST HDD 500 GB",
+      "wifi": "Intel Dual Band Wireless-N 7260",
+      "bluetooth_reported": true,
+      "bios": "R1.37.0 (agosto 2015)",
+      "os": "Windows 7 Professional 32 bit",
+      "body_nominal_mm": [
+        58.7,
+        191,
+        185
+      ],
+      "physical_measurements_verified": false,
+      "ssd_installed": false
+    },
+    "geometry_changed_from_r10": false
   }
 }

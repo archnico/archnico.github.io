@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 T=Path(__file__).resolve().parents[1]
-m=json.loads((T/'misure.json').read_text()); t=m['tower']; c=m['h5_r10']
+m=json.loads((T/'misure.json').read_text()); t=m['tower']; c=m['h5_r11']
 assert t['module_count']==5 and c['node_order']==['n4','n5','n3','n2','n1']
 assert t['base_mm']==c['base_mm']==[990,310]
 assert t['module_pitch_mm']==c['pitch_mm']==200
@@ -27,5 +27,9 @@ assert 'length:990,depth:310,angle:Math.PI*0/180,pitch:200,first:95,cy:155' in s
 assert "NODES=['n4','n5','n3','n2','n1']" in s
 assert 'assets/h5-hybrid-viewer.js' in (T/'index.html').read_text()
 for f in ['README.md','registro.html','index.html']:
- assert 'H5_R10_CANONE_2026-12-04.md' in (T/f).read_text()
+ assert 'H5_R11_CANONE_2026-12-09.md' in (T/f).read_text()
+assert m['model']=='H-5 R-11 C120 Hybrid'
+assert c['n4_inventory']['ram_gb']==4 and c['n4_inventory']['storage']=='HGST HDD 500 GB'
+assert not c['geometry_changed_from_r10'] and not c['n4_inventory']['physical_measurements_verified']
+assert 'n5 presunto gemello: hardware e avvio non verificati.' in s
 print('PASS H-5 canonical registry, viewer, docs; physical gates remain open')
